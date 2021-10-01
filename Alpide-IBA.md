@@ -31,7 +31,7 @@ Clusters presentes em ROFrames sequenciais são mascarados (ignorados). O parâm
 
 # Occupancy and pile-up statistics
 
-Poisson distribution: $`P(k_{\text{ events in interval } t}) = \frac{(rt)^k e^{-rt}}{k!}`$ (Source: [Poisson distribution - Wikipedia](https://en.wikipedia.org/wiki/Poisson_distribution))
+Poisson distribution: `P(k_{\text{ events in interval } t}) = \frac{(rt)^k e^{-rt}}{k!}` (Source: [Poisson distribution - Wikipedia](https://en.wikipedia.org/wiki/Poisson_distribution))
 
 ## Single pixel occupancy probability
 
@@ -39,6 +39,7 @@ Single pixel occupancy probability (per ROFrame of 9.8805107e-06 s) as a functio
 
 ```math
 P_{\text{occupancy}} = 1 - (P_0)
+
 ```
 
 ```
