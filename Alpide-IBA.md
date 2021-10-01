@@ -105,3 +105,84 @@ where a factor 2 is applied to $`t_\text{ROF}`$ to account for the cluster maski
 ```
 TF1 *efficency = new TF1("efficency","(1 - (TMath::PoissonI(0,2*x*9.8805107e-06)))/x/9.8805107e-06/2",0,500000); efficency->Draw()
 ```
+
+### Efficiency in open beam
+
+For this case we have 2 effects to considerate:
+* efficiency loss due to a nearby pixel activated in the same ROF
+* 2 particles at the same pixel and in more than 1 ROF 
+
+#### Efficiency loss due to a nearby pixel activated in the same ROF
+
+```math
+
+ \varepsilon = \frac{n_{cluster}}{n_{primary}}
+
+```
+The number of primaries per second is:
+
+```math
+ n_{primary} = r.p_{evt}
+```
+
+$`r`$ is the interaction rate (ev/s) and $`p_{evt}`$ is the number of protons per event.
+
+The number of clusters per second is:
+```math
+ n_{cluster} = \frac{P}{t_{ROF}} 
+```
+
+
+To take into the calculations the effect of clustering, which is the loss of efficiency due to nearby clusters activated, we want the probability of occupancy for an area of 3x3 pixels.
+
+the number of cluster now is:
+```math
+ n_{cluster} = \frac{P^{3x3}N_{3x3}}{t_{ROF}}
+```
+
+Where $`N_{3x3} = \frac{A_{beam}}{A_{9pixel}}`$
+Then
+```math
+ \varepsilon = \frac{P^{3x3}N_{3x3}}{r.p_{evt}t_{ROF}}
+```
+
+The probability occupancy of $`k`$ particles in an area of 3X3 pixels is:
+
+```math
+ P^{3x3}(k) = \frac{(\lambda t)^k e^{-\lambda t}}{k!}
+```
+where $`\lambda = \frac{r.p_{evt}A{pixel}}{A_{beam}}`$. It can be seen also that $`\frac{r.p_{evt}}{A_{beam}}`$ is the _fluence_ $`f`$.
+
+the probability occupancy of 1 or more particles is:
+
+```math
+ P^{3x3}(k \ge 1) = 1 - P^{3x3}(0) 
+```
+then
+
+```math
+ P^{3x3}(k \ge 1) = 1 - exp(-f.A_{9pixel} t)
+```
+
+![eff_3x3low](uploads/2a57e72f99a2bb7ed6155dc801d5d28c/eff_3x3low.png)
+![eff_3x3](uploads/9fbc3d59bc20f507445a43efcf084ed0/eff_3x3.png)
+#### 2 particles at the same pixel and in more than 1 ROF 
+
+For this case, is important to notice that this effect is individual for each pixel, which means that the area is of 1 pixel instead of 9. Also the time interval, which was 1 ROF, is now 2 ROF.
+
+Using the same steps as in the previous section, the efficiency is
+
+```math
+ \varepsilon = \frac{P^{1x1}N_{1x1}}{r.p_{evt}2t_{ROF}}
+```
+
+where $`N_{1x1} = \frac{A_{beam}}{A_{1pixel}}`$ and 
+
+```math
+ P^{1x1}(k \ge 1) = 1 - exp(-f.A_{pixel} 2t)
+```
+![eff2rof](uploads/e6983864449c03dd149507f17192585e/eff2rof.png)
+
+Combining these two effects:
+
+![effCombined](uploads/c1cdeac8b0c2ae677f47fa1c69829262/effCombined.png)
